@@ -1,0 +1,82 @@
+[
+  {
+    "model": "school_app.school",
+    "pk": 1,
+    "fields": {
+      "name": "St. Mary's High School",
+      "address": "123 Main Street, Chennai"
+    }
+  },
+  {
+    "model": "school_app.school",
+    "pk": 2,
+    "fields": {
+      "name": "Global Public School",
+      "address": "456 Park Avenue, Coimbatore"
+    }
+  },
+  {
+    "model": "school_app.subject",
+    "pk": 1,
+    "fields": {
+      "name": "Mathematics"
+    }
+  },
+  {
+    "model": "school_app.subject",
+    "pk": 2,
+    "fields": {
+      "name": "Science"
+    }
+  },
+  {
+    "model": "school_app.subject",
+    "pk": 3,
+    "fields": {
+      "name": "History"
+    }
+  },
+  {
+    "model": "school_app.teacher",
+    "pk": 1,
+    "fields": {
+      "name": "Mr. Karthik",
+      "subjects": [1, 2]
+    }
+  },
+  {
+    "model": "school_app.teacher",
+    "pk": 2,
+    "fields": {
+      "name": "Ms. Priya",
+      "subjects": [3]
+    }
+  },
+  {
+    "model": "school_app.student",
+    "pk": 1,
+    "fields": {
+      "name": "Arun",
+      "school": 1,
+      "grade": 10
+    }
+  },
+  {
+    "model": "school_app.student",
+    "pk": 2,
+    "fields": {
+      "name": "Bala",
+      "school": 1,
+      "grade": 9
+    }
+  },
+  {
+    "model": "school_app.student",
+    "pk": 3,
+    "fields": {
+      "name": "Catherine",
+      "school": 2,
+      "grade": 11
+    }
+  }
+]

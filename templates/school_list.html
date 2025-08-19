@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}School List{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Schools</h1>
+<a href="{% url 'school_create' %}" class="btn btn-success mb-3">Add New School</a>
+
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for school in schools_data %}
+    <div class="col">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ school.name }}</h5>
+                <p class="card-text text-muted">{{ school.address }}</p>
+                <hr>
+                <h6>Students:</h6>
+                {% if school.students %}
+                <ul class="list-group list-group-flush">
+                    {% for student in school.students %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ student.name }}
+                        <span class="badge bg-secondary rounded-pill">Grade {{ student.grade }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted">No students found for this school.</p>
+                {% endif %}
+            </div>
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <a href="{% url 'school_update' school.id %}" class="btn btn-warning btn-sm">Update</a>
+                <form action="{% url 'school_delete' school.id %}" method="post" onsubmit="return confirm('Are you sure you want to delete this school?');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>No schools found.</p>
+    {% endfor %}
+</div>
+{% endblock %}
